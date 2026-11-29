@@ -64,6 +64,16 @@ class PublishTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     publish.publish_package(path, "@rabbitqa/cli", "0.2.0")
 
+    def test_new_publication_requires_provenance_and_never_uses_lifecycle_scripts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "cli.tgz"
+            path.write_bytes(b"package")
+            with patch.object(publish, "metadata", return_value=None), patch.object(publish.subprocess, "run") as run:
+                publish.publish_package(path, "@rabbitqa/cli", "0.2.0")
+                run.assert_called_once_with(
+                    ["npm", "publish", str(path), "--access", "public", "--ignore-scripts", "--provenance",
+                     "--registry", publish.REGISTRY], check=True, timeout=180)
+
     def test_publication_waits_for_install_packument(self):
         ready = {"dist-tags": {"latest": "0.2.0"}, "versions": {"0.2.0": {"dist": {"integrity": "expected"}}}}
         with patch.object(publish, "metadata", side_effect=[None, {"versions": {}}, ready]), patch.object(publish.time, "sleep") as sleep:

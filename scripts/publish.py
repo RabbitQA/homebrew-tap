@@ -109,7 +109,7 @@ def publish_package(path, name, version):
         print(f"Already accepted: {name}@{version}", flush=True)
     else:
         # No NODE_AUTH_TOKEN: npm exchanges the GitHub OIDC identity itself.
-        subprocess.run(["npm", "publish", str(path), "--access", "public", "--ignore-scripts",
+        subprocess.run(["npm", "publish", str(path), "--access", "public", "--ignore-scripts", "--provenance",
                         "--registry", REGISTRY], check=True, timeout=180)
     return integrity
 
