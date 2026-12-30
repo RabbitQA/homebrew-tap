@@ -1,28 +1,28 @@
 class Rqcli < Formula
   desc "Manage RabbitQA tests, AI generation, reports and Device Farm"
   homepage "https://rabbitqa.com"
-  version "1.146.3"
+  version "2.57.0"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://downloads.rabbitqa.com/rqcli/releases/1.146.3/rqcli-1.146.3-darwin-arm64.tar.gz"
-      sha256 "8a4854a5772d6a11c0b45af6399c0be771cce65e2ae69109a139903646634758"
+      url "https://downloads.rabbitqa.com/rqcli/releases/2.57.0/rqcli-2.57.0-darwin-arm64.tar.gz"
+      sha256 "504f8e51a75c3ddd11f9c9415771045982edb74f95bb5e870919ea5f75f53df8"
     end
     on_intel do
-      url "https://downloads.rabbitqa.com/rqcli/releases/1.146.3/rqcli-1.146.3-darwin-amd64.tar.gz"
-      sha256 "aff2a79300df4ec4af4e96dcf19b01aa3cbd9da8a03466ed84ef3f98dc7d65a2"
+      url "https://downloads.rabbitqa.com/rqcli/releases/2.57.0/rqcli-2.57.0-darwin-amd64.tar.gz"
+      sha256 "6d1c942975dfc6edb302e01be2ca1fa15012039ab158f0ea9d67d08c503ea7d9"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://downloads.rabbitqa.com/rqcli/releases/1.146.3/rqcli-1.146.3-linux-arm64.tar.gz"
-      sha256 "5dfff774f7d35758a281e5cf963b80cf643fb9d5108376cde737a1bd101ef309"
+      url "https://downloads.rabbitqa.com/rqcli/releases/2.57.0/rqcli-2.57.0-linux-arm64.tar.gz"
+      sha256 "294140698469281a445e7588fea77b0a266c7acba071c0b854ae675b3f6c5b80"
     end
     on_intel do
-      url "https://downloads.rabbitqa.com/rqcli/releases/1.146.3/rqcli-1.146.3-linux-amd64.tar.gz"
-      sha256 "4cd1eeb9933767393767c21bae91d0f18c2b09ce1c5c0f49089d6f1b48b35c81"
+      url "https://downloads.rabbitqa.com/rqcli/releases/2.57.0/rqcli-2.57.0-linux-amd64.tar.gz"
+      sha256 "8f2af61ba82cc7fa9baa287021bb0ce92e5eebbf436a9d69f501ce21487ec8ae"
     end
   end
 
